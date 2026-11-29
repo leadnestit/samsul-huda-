@@ -1,11 +1,21 @@
-import { FormEvent, useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { FormEvent, MouseEvent, useState } from 'react';
+import { CheckCircle2, ChevronDown, Mail, MapPin, Phone, Send } from 'lucide-react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { DIRECTOR_PROFILE } from '../data/directorData';
 import { CINEMATIC_EASE, SectionTransition } from './SectionTransition';
 
 const SUBSCRIPTION_STORAGE_KEY = 'samsulhuda_updates_email';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const INPUT_3D_CLASS =
+  'mt-2 w-full rounded-xl border border-white/10 bg-[#080D17] px-4 py-3 text-sm text-white placeholder:text-slate-500 shadow-[inset_0_2px_6px_rgba(0,0,0,0.65),0_1px_0_rgba(255,255,255,0.06)] transition-all duration-150 focus:border-[#E11D48] focus:bg-[#0A101D] focus:outline-none focus:ring-2 focus:ring-[#E11D48]/25';
 
 export function ContactSection() {
   const [name, setName] = useState('');
@@ -24,6 +34,32 @@ export function ContactSection() {
     }
   });
   const [subscribeError, setSubscribeError] = useState('');
+
+  const prefersReducedMotion = useReducedMotion();
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothRotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [4, -4]), {
+    stiffness: 180,
+    damping: 22,
+  });
+  const smoothRotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-4, 4]), {
+    stiffness: 180,
+    damping: 22,
+  });
+
+  const handleCardMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(relX);
+    mouseY.set(relY);
+  };
+
+  const handleCardMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -78,23 +114,41 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="border-t border-white/10 bg-[#0B101B] py-20 lg:py-24">
-      <SectionTransition className="mx-auto max-w-6xl px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Direct Details */}
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-white/10 bg-[#0B101B] py-20 lg:py-28"
+    >
+      {/* Subtle studio lighting backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-[#E11D48]/[0.08] blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/4 h-[320px] w-[320px] rounded-full bg-indigo-500/[0.06] blur-[110px]"
+      />
+
+      <SectionTransition className="relative mx-auto max-w-6xl px-6">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          {/* Left Column: Direct Details & Updates */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E11D48]">
-              Contact
-            </p>
-            <h2 className="mt-2 font-display text-5xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tight text-white [text-wrap:balance]">
+            <div className="flex items-center gap-3">
+              <span className="h-[1px] w-8 bg-[#E11D48]" aria-hidden="true" />
+              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E11D48]">
+                Contact
+              </p>
+            </div>
+            <h2 className="mt-3 font-display text-5xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tight text-white [text-wrap:balance]">
               Let&apos;s Make
               <br />
               The Next Hit.
             </h2>
 
-            <div className="mt-8 space-y-3 text-sm text-slate-300">
-              <p className="flex items-center gap-3">
-                <Mail className="h-4 w-4 text-[#E11D48] shrink-0" />
+            <div className="mt-8 space-y-3.5 text-sm text-slate-300">
+              <p className="flex items-center gap-3.5">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#121A2C] text-[#E11D48] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <Mail className="h-4 w-4" />
+                </span>
                 <a
                   href={`mailto:${DIRECTOR_PROFILE.email}`}
                   className="hover:text-white transition-colors"
@@ -102,8 +156,10 @@ export function ContactSection() {
                   {DIRECTOR_PROFILE.email}
                 </a>
               </p>
-              <p className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-[#E11D48] shrink-0" />
+              <p className="flex items-center gap-3.5">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#121A2C] text-[#E11D48] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <Phone className="h-4 w-4" />
+                </span>
                 <a
                   href={`tel:${DIRECTOR_PROFILE.phone.replace(/\s|-/g, '')}`}
                   className="tabular-nums hover:text-white transition-colors"
@@ -111,8 +167,10 @@ export function ContactSection() {
                   {DIRECTOR_PROFILE.phone}
                 </a>
               </p>
-              <p className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 text-[#E11D48] shrink-0 mt-0.5" />
+              <p className="flex items-center gap-3.5">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#121A2C] text-[#E11D48] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <MapPin className="h-4 w-4" />
+                </span>
                 <span>{DIRECTOR_PROFILE.address}</span>
               </p>
             </div>
@@ -124,19 +182,19 @@ export function ContactSection() {
                   href={social.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="border border-white/15 px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-white/50 hover:text-white whitespace-nowrap"
+                  className="rounded-xl border border-white/15 bg-[#101726]/80 px-4 py-2 text-xs font-medium text-slate-200 shadow-[0_4px_12px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/40 hover:text-white whitespace-nowrap"
                 >
                   {social.name}
                 </a>
               ))}
             </div>
 
-            <div className="mt-3">
+            <div className="mt-4">
               <a
                 href={DIRECTOR_PROFILE.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center bg-[#16A34A] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#15803D] whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-[#22C55E] to-[#15803D] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_4px_0_#14532D,0_10px_20px_-6px_rgba(22,163,74,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-150 hover:brightness-110 active:translate-y-[2px] active:shadow-[0_2px_0_#14532D] whitespace-nowrap"
               >
                 WhatsApp Direct
               </a>
@@ -162,7 +220,7 @@ export function ContactSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.22, ease: CINEMATIC_EASE }}
-                    className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-[#101726] px-4 py-3"
+                    className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#101726] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
                   >
                     <div className="flex items-center gap-2.5 text-sm text-slate-200 min-w-0">
                       <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -200,11 +258,11 @@ export function ContactSection() {
                           if (subscribeError) setSubscribeError('');
                         }}
                         placeholder="Enter your email address"
-                        className="flex-1 border border-white/15 bg-[#101726] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#E11D48] focus:outline-none"
+                        className="flex-1 rounded-xl border border-white/15 bg-[#080D17] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)] focus:border-[#E11D48] focus:outline-none focus:ring-2 focus:ring-[#E11D48]/25"
                       />
                       <button
                         type="submit"
-                        className="border border-white/20 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B101B] transition-colors duration-150 hover:border-[#E11D48] hover:bg-[#E11D48] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+                        className="rounded-xl border border-white/20 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B101B] shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-150 hover:border-[#E11D48] hover:bg-[#E11D48] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
                       >
                         Subscribe
                       </button>
@@ -220,159 +278,202 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right Column: Booking Form */}
-          <div className="border border-white/10 bg-[#101726] p-6 sm:p-8 lg:col-span-6">
-            <AnimatePresence mode="wait">
-              {submitted ? (
-                <motion.div
-                  key="submitted"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25, ease: CINEMATIC_EASE }}
-                  className="py-6"
-                >
-                  <div className="flex items-center gap-3 text-emerald-400">
-                    <CheckCircle2 className="h-6 w-6 shrink-0" />
-                    <h3 className="font-display text-2xl font-bold uppercase text-white">
-                      Enquiry Ready to Dispatch
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    Thank you, <span className="font-semibold text-white">{name}</span>. Your{' '}
-                    <span className="text-white">{projectType}</span> brief has been prepared. Choose
-                    how you would like to send it directly to Md Samsul Huda&apos;s production desk:
-                  </p>
+          {/* Right Column: Elevated Rounded 3D Booking Box Form */}
+          <div className="relative lg:col-span-6 [perspective:1200px]">
+            {/* Ambient crimson under-glow giving depth behind the 3D slab */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-[#E11D48]/20 via-transparent to-amber-500/10 blur-2xl opacity-75"
+            />
 
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={buildWhatsappDirectUrl()}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#16A34A] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#15803D]"
-                    >
-                      Send via WhatsApp
-                    </a>
-                    <a
-                      href={buildMailtoUrl()}
-                      className="inline-flex items-center gap-2 bg-[#E11D48] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#BE123C]"
-                    >
-                      Open Email Client
-                    </a>
+            <motion.div
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      rotateX: smoothRotateX,
+                      rotateY: smoothRotateY,
+                      transformStyle: 'preserve-3d',
+                    }
+              }
+              className="relative rounded-3xl border-t border-t-white/20 border-x border-x-white/10 border-b-[5px] border-b-[#050811] bg-gradient-to-b from-[#172138] via-[#11192B] to-[#0D1322] p-7 sm:p-9 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.9),0_14px_28px_-10px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.16)]"
+            >
+              {/* Subtle specular top bevel accent */}
+              <div
+                aria-hidden="true"
+                className="mb-6 h-[3px] w-20 rounded-full bg-gradient-to-r from-[#E11D48] via-[#FB7185] to-[#F59E0B]"
+              />
+
+              <div className="mb-6">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+                  Book a Production
+                </h3>
+                <p className="mt-1 text-sm text-slate-400">
+                  Share your concept, dates, and label details for a direct response.
+                </p>
+              </div>
+
+              <AnimatePresence mode="wait">
+                {submitted ? (
+                  <motion.div
+                    key="submitted"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: CINEMATIC_EASE }}
+                    className="py-4"
+                  >
+                    <div className="flex items-center gap-3 text-emerald-400">
+                      <CheckCircle2 className="h-6 w-6 shrink-0" />
+                      <h4 className="font-display text-2xl font-bold uppercase text-white">
+                        Enquiry Ready to Dispatch
+                      </h4>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                      Thank you, <span className="font-semibold text-white">{name}</span>. Your{' '}
+                      <span className="text-white">{projectType}</span> brief has been prepared.
+                      Choose how you would like to send it directly to Md Samsul Huda&apos;s
+                      production desk:
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      <a
+                        href={buildWhatsappDirectUrl()}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#22C55E] to-[#15803D] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_4px_0_#14532D] hover:brightness-110"
+                      >
+                        Send via WhatsApp
+                      </a>
+                      <a
+                        href={buildMailtoUrl()}
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#F43F5E] to-[#BE123C] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_4px_0_#881337] hover:brightness-110"
+                      >
+                        Open Email Client
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSubmitted(false);
+                          setName('');
+                          setContact('');
+                          setBrief('');
+                        }}
+                        className="rounded-xl border border-white/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-300 hover:border-white/40 hover:text-white"
+                      >
+                        New Enquiry
+                      </button>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: CINEMATIC_EASE }}
+                    onSubmit={handleSubmit}
+                    className="space-y-5"
+                    noValidate
+                  >
+                    <div>
+                      <label
+                        htmlFor="booking-name"
+                        className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                      >
+                        Your Name
+                      </label>
+                      <input
+                        id="booking-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Artist / label / producer name"
+                        className={INPUT_3D_CLASS}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="booking-contact"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                        >
+                          Phone or Email
+                        </label>
+                        <input
+                          id="booking-contact"
+                          type="text"
+                          value={contact}
+                          onChange={(e) => setContact(e.target.value)}
+                          placeholder="+880... or email"
+                          className={INPUT_3D_CLASS}
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="booking-type"
+                          className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                        >
+                          Production Type
+                        </label>
+                        <div className="relative mt-2">
+                          <select
+                            id="booking-type"
+                            value={projectType}
+                            onChange={(e) => setProjectType(e.target.value)}
+                            className="w-full appearance-none rounded-xl border border-white/10 bg-[#080D17] py-3 pl-4 pr-10 text-sm text-white shadow-[inset_0_2px_6px_rgba(0,0,0,0.65),0_1px_0_rgba(255,255,255,0.06)] transition-all duration-150 focus:border-[#E11D48] focus:bg-[#0A101D] focus:outline-none focus:ring-2 focus:ring-[#E11D48]/25"
+                          >
+                            <option value="Music Video Direction">Music Video Direction</option>
+                            <option value="Television Drama">Television Drama</option>
+                            <option value="Short Film / Cinema">Short Film / Cinema</option>
+                            <option value="Acting / Model Booking">Acting / Model Booking</option>
+                          </select>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="booking-brief"
+                        className="block text-xs font-semibold uppercase tracking-wider text-slate-300"
+                      >
+                        Project Brief
+                      </label>
+                      <textarea
+                        id="booking-brief"
+                        rows={4}
+                        value={brief}
+                        onChange={(e) => setBrief(e.target.value)}
+                        placeholder="Music video concept, drama schedule, shoot dates, or label requirements..."
+                        className={`${INPUT_3D_CLASS} resize-none`}
+                      />
+                    </div>
+
+                    {error && (
+                      <p role="alert" className="text-xs font-medium text-[#FB7185]">
+                        {error}
+                      </p>
+                    )}
+
                     <button
-                      type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setName('');
-                        setContact('');
-                        setBrief('');
-                      }}
-                      className="border border-white/20 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white"
+                      type="submit"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#F43F5E] via-[#E11D48] to-[#BE123C] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_5px_0_#881337,0_16px_28px_-8px_rgba(225,29,72,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all duration-150 hover:brightness-110 active:translate-y-[3px] active:shadow-[0_2px_0_#881337,0_8px_16px_-6px_rgba(225,29,72,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      New Enquiry
+                      <Send className="h-3.5 w-3.5" />
+                      Send Enquiry
                     </button>
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25, ease: CINEMATIC_EASE }}
-                  onSubmit={handleSubmit}
-                  className="space-y-5"
-                  noValidate
-                >
-                <div>
-                  <label
-                    htmlFor="booking-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    id="booking-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Artist / label / producer name"
-                    className="mt-2 w-full border border-white/10 bg-[#0B101B] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#E11D48] focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="booking-contact"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                    >
-                      Phone or Email
-                    </label>
-                    <input
-                      id="booking-contact"
-                      type="text"
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
-                      placeholder="+880... or email"
-                      className="mt-2 w-full border border-white/10 bg-[#0B101B] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#E11D48] focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="booking-type"
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                    >
-                      Production Type
-                    </label>
-                    <select
-                      id="booking-type"
-                      value={projectType}
-                      onChange={(e) => setProjectType(e.target.value)}
-                      className="mt-2 w-full border border-white/10 bg-[#0B101B] px-4 py-3 text-sm text-white focus:border-[#E11D48] focus:outline-none"
-                    >
-                      <option value="Music Video Direction">Music Video Direction</option>
-                      <option value="Television Drama">Television Drama</option>
-                      <option value="Short Film / Cinema">Short Film / Cinema</option>
-                      <option value="Acting / Model Booking">Acting / Model Booking</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="booking-brief"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                  >
-                    Project Brief
-                  </label>
-                  <textarea
-                    id="booking-brief"
-                    rows={4}
-                    value={brief}
-                    onChange={(e) => setBrief(e.target.value)}
-                    placeholder="Music video concept, drama schedule, shoot dates, or label requirements..."
-                    className="mt-2 w-full border border-white/10 bg-[#0B101B] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#E11D48] focus:outline-none"
-                  />
-                </div>
-
-                {error && (
-                  <p role="alert" className="text-xs font-medium text-[#FB7185]">
-                    {error}
-                  </p>
+                  </motion.form>
                 )}
-
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-[#E11D48] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#BE123C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <Send className="h-3.5 w-3.5" />
-                  Send Enquiry
-                </button>
-                </motion.form>
-              )}
-            </AnimatePresence>
+              </AnimatePresence>
+            </motion.div>
           </div>
         </div>
       </SectionTransition>
