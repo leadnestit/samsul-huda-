@@ -12,6 +12,7 @@ import { GallerySection } from './components/GallerySection';
 import { HeroSection } from './components/HeroSection';
 import { MediaModal, ModalState } from './components/MediaModal';
 import { Navbar } from './components/Navbar';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { WorksSection } from './components/WorksSection';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0B101B] text-[#F8FAFC]">
+        <ScrollProgressBar />
         <Navbar />
 
         <main>

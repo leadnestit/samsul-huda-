@@ -4,6 +4,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { DIRECTOR_PROFILE } from '../data/directorData';
 import { CINEMATIC_EASE, SectionTransition } from './SectionTransition';
 
+const SUBSCRIPTION_STORAGE_KEY = 'samsulhuda_updates_email';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function ContactSection() {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
@@ -11,6 +14,16 @@ export function ContactSection() {
   const [brief, setBrief] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+
+  const [subscribeEmail, setSubscribeEmail] = useState('');
+  const [subscribedEmail, setSubscribedEmail] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem(SUBSCRIPTION_STORAGE_KEY) ?? '';
+    } catch {
+      return '';
+    }
+  });
+  const [subscribeError, setSubscribeError] = useState('');
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -20,6 +33,33 @@ export function ContactSection() {
     }
     setError('');
     setSubmitted(true);
+  };
+
+  const handleSubscribe = (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = subscribeEmail.trim();
+    if (!EMAIL_REGEX.test(trimmed)) {
+      setSubscribeError('Please enter a valid email address.');
+      return;
+    }
+    setSubscribeError('');
+    setSubscribedEmail(trimmed);
+    setSubscribeEmail('');
+    try {
+      window.localStorage.setItem(SUBSCRIPTION_STORAGE_KEY, trimmed);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  };
+
+  const handleResetSubscription = () => {
+    setSubscribedEmail('');
+    setSubscribeError('');
+    try {
+      window.localStorage.removeItem(SUBSCRIPTION_STORAGE_KEY);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
   };
 
   const buildWhatsappDirectUrl = () => {
@@ -100,6 +140,83 @@ export function ContactSection() {
               >
                 WhatsApp Direct
               </a>
+            </div>
+
+            {/* Minimal Project Updates Email Subscription */}
+            <div className="mt-9 max-w-md border-t border-white/10 pt-8">
+              <label
+                htmlFor="updates-email"
+                className="block text-xs font-semibold uppercase tracking-[0.18em] text-slate-300"
+              >
+                Project Updates
+              </label>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                Get notified about upcoming music videos, dramas, and premieres.
+              </p>
+
+              <AnimatePresence mode="wait">
+                {subscribedEmail ? (
+                  <motion.div
+                    key="subscribed"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: CINEMATIC_EASE }}
+                    className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-white/10 bg-[#101726] px-4 py-3"
+                  >
+                    <div className="flex items-center gap-2.5 text-sm text-slate-200 min-w-0">
+                      <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                      <span className="truncate">
+                        Subscribed as <span className="font-medium text-white">{subscribedEmail}</span>
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleResetSubscription}
+                      className="text-xs font-medium text-slate-400 underline underline-offset-4 transition-colors hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+                    >
+                      Change
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="subscribe-form"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: CINEMATIC_EASE }}
+                    onSubmit={handleSubscribe}
+                    className="mt-4"
+                    noValidate
+                  >
+                    <div className="flex flex-col gap-2.5 sm:flex-row">
+                      <input
+                        id="updates-email"
+                        type="email"
+                        autoComplete="email"
+                        value={subscribeEmail}
+                        onChange={(e) => {
+                          setSubscribeEmail(e.target.value);
+                          if (subscribeError) setSubscribeError('');
+                        }}
+                        placeholder="Enter your email address"
+                        className="flex-1 border border-white/15 bg-[#101726] px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#E11D48] focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        className="border border-white/20 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B101B] transition-colors duration-150 hover:border-[#E11D48] hover:bg-[#E11D48] hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+                      >
+                        Subscribe
+                      </button>
+                    </div>
+                    {subscribeError && (
+                      <p role="alert" className="mt-2 text-xs font-medium text-[#FB7185]">
+                        {subscribeError}
+                      </p>
+                    )}
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 

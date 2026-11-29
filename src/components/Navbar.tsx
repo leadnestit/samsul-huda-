@@ -1,16 +1,10 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CINEMATIC_EASE } from './SectionTransition';
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   const navLinks = [
     { label: 'Works', href: '#works' },
@@ -64,13 +58,6 @@ export function Navbar() {
           </button>
         </div>
       </div>
-
-      {/* Subtle cinema scroll progress indicator */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-[#E11D48]"
-      />
 
       <AnimatePresence>
         {mobileOpen && (
