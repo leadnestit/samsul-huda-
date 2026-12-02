@@ -11,7 +11,7 @@ export function HeroSection({ onWatchShowreel }: HeroSectionProps) {
   const showreelWork = DIRECTOR_WORKS[0];
 
   return (
-    <section id="top" className="relative overflow-hidden bg-[#0B101B]">
+    <section id="top" className="relative overflow-hidden bg-white transition-colors duration-200 dark:bg-[#0B101B]">
       {/* Subtle geometric crimson accent ribbons mirroring the director profile motif */}
       <div
         aria-hidden="true"
@@ -38,13 +38,13 @@ export function HeroSection({ onWatchShowreel }: HeroSectionProps) {
               </p>
             </div>
 
-            <h1 className="mt-5 font-display text-6xl sm:text-7xl lg:text-[5.25rem] font-bold uppercase leading-[0.94] tracking-tight text-white [text-wrap:balance]">
+            <h1 className="mt-5 font-display text-6xl sm:text-7xl lg:text-[5.25rem] font-bold uppercase leading-[0.94] tracking-tight text-[#0B101B] dark:text-white [text-wrap:balance]">
               Md Samsul
               <br />
               Huda
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
               {DIRECTOR_PROFILE.tagline}
             </p>
 
@@ -52,7 +52,7 @@ export function HeroSection({ onWatchShowreel }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={() => onWatchShowreel(showreelWork)}
-                className="inline-flex items-center gap-2.5 bg-[#E11D48] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-150 hover:bg-[#BE123C] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="neon-hover inline-flex items-center gap-2.5 rounded-xl bg-[#E11D48] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#BE123C] whitespace-nowrap focus-visible:outline-none"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 Watch Showreel
@@ -60,7 +60,7 @@ export function HeroSection({ onWatchShowreel }: HeroSectionProps) {
 
               <a
                 href="#about"
-                className="inline-flex items-center justify-center border border-white/20 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-200 transition-colors duration-150 hover:border-white/50 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+                className="neon-hover inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-800 hover:bg-slate-50 hover:text-[#0B101B] dark:border-white/20 dark:bg-transparent dark:text-slate-200 dark:hover:bg-[#141A28] dark:hover:text-white whitespace-nowrap focus-visible:outline-none"
               >
                 My Story
               </a>
@@ -79,7 +79,7 @@ export function HeroSection({ onWatchShowreel }: HeroSectionProps) {
                 aria-hidden="true"
                 className="absolute -bottom-3 -right-3 top-4 left-4 border border-[#E11D48]/60"
               />
-              <div className="relative h-full w-full overflow-hidden bg-[#131B2E]">
+              <div className="relative h-full w-full overflow-hidden bg-slate-100 shadow-lg dark:bg-[#131B2E] dark:shadow-none">
                 <img
                   src={DIRECTOR_PROFILE.heroPortrait}
                   alt="Md Samsul Huda — Film & Music Video Director portrait"
@@ -115,8 +115,8 @@ export function HeroSection({ onWatchShowreel }: HeroSectionProps) {
       </motion.div>
 
       {/* Subtle architectural marquee divider */}
-      <div className="overflow-hidden border-b border-white/10 bg-[#080C15] py-3">
-        <div className="flex w-max animate-marquee whitespace-nowrap text-xs font-medium tracking-[0.22em] uppercase text-slate-400">
+      <div className="overflow-hidden border-b border-slate-200 bg-[#F1F5F9] py-3 transition-colors duration-200 dark:border-white/10 dark:bg-[#080C15]">
+        <div className="flex w-max animate-marquee whitespace-nowrap text-xs font-medium tracking-[0.22em] uppercase text-slate-600 dark:text-slate-400">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-8 pr-8" aria-hidden={dup === 1}>
               <span>Selected Works</span>

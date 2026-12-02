@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
 import { AwardsPressSection } from './components/AwardsPressSection';
@@ -15,14 +15,37 @@ import { Navbar } from './components/Navbar';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { WorksSection } from './components/WorksSection';
 
+export type ThemeMode = 'light' | 'dark';
+const THEME_STORAGE_KEY = 'samsulhuda_theme';
+
 export default function App() {
   const [modal, setModal] = useState<ModalState>(null);
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0B101B] text-[#F8FAFC]">
+      <div className="min-h-screen bg-white text-[#0B101B] transition-colors duration-200 dark:bg-[#0B101B] dark:text-[#F8FAFC]">
         <ScrollProgressBar />
-        <Navbar />
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
         <main>
           <HeroSection onWatchShowreel={(work) => setModal({ type: 'work', work })} />
@@ -45,10 +68,20 @@ export default function App() {
           <ContactSection />
         </main>
 
-        <footer className="border-t border-white/10 bg-[#070B13] py-6">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-xs text-slate-400 sm:flex-row">
-            <p>© 2026 Md Samsul Huda · samsulhuda.com</p>
-            <p>Actor &amp; Director · General Secretary, BABISAS · Dhaka</p>
+        <footer className="border-t border-slate-200 bg-[#F1F5F9] py-7 transition-colors duration-200 dark:border-white/10 dark:bg-[#070B13]">
+          <div className="mx-auto max-w-6xl px-6 text-xs text-slate-600 dark:text-slate-400">
+            <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+              <p>© 2026 Md Samsul Huda · samsulhuda.com</p>
+              <p>Actor &amp; Director · General Secretary, BABISAS · Dhaka</p>
+            </div>
+            <div className="mt-4 flex items-center justify-center border-t border-slate-200/80 pt-4 dark:border-white/10">
+              <p className="inline-flex items-center gap-1.5 tracking-wide text-slate-500 dark:text-slate-400">
+                <span>Website Developed by</span>
+                <span className="font-semibold text-[#0B101B] dark:text-white">
+                  Leadnest <span className="text-[#E11D48]">IT</span>
+                </span>
+              </p>
+            </div>
           </div>
         </footer>
 

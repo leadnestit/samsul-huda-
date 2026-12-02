@@ -44,7 +44,7 @@ export function WorksSection({ onSelectWork }: WorksSectionProps) {
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E11D48]">
               Remarkable Works
             </p>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white">
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#0B101B] dark:text-white">
               As a Director &amp; Artist
             </h2>
           </div>
@@ -67,10 +67,10 @@ export function WorksSection({ onSelectWork }: WorksSectionProps) {
                     setFilter(tab.id);
                     setShowAll(false);
                   }}
-                  className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] ${
+                  className={`neon-hover rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider whitespace-nowrap shrink-0 focus-visible:outline-none ${
                     active
-                      ? 'bg-white text-[#0B101B]'
-                      : 'border border-white/15 bg-transparent text-slate-300 hover:border-white/40 hover:text-white'
+                      ? 'bg-[#0B101B] text-white dark:bg-white dark:text-[#0B101B]'
+                      : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-[#0B101B] dark:border-white/15 dark:bg-transparent dark:text-slate-300 dark:hover:bg-[#141A28] dark:hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -94,7 +94,7 @@ export function WorksSection({ onSelectWork }: WorksSectionProps) {
                 <button
                   type="button"
                   onClick={() => onSelectWork(featuredWork)}
-                  className="group relative block w-full overflow-hidden border border-white/10 bg-[#131B2E] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+                  className="group relative block w-full overflow-hidden border border-slate-200 bg-slate-100 text-left shadow-sm dark:border-white/10 dark:bg-[#131B2E] dark:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
                 >
                   <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
                     <img
@@ -149,7 +149,7 @@ export function WorksSection({ onSelectWork }: WorksSectionProps) {
                     onClick={() => onSelectWork(work)}
                     className="w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-[#131B2E]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-[#131B2E]">
                       <img
                         src={work.thumbnail}
                         alt={`${work.title} — ${work.artist}`}
@@ -167,17 +167,17 @@ export function WorksSection({ onSelectWork }: WorksSectionProps) {
                     </div>
 
                     <div className="mt-3.5">
-                      <h3 className="font-display text-xl font-bold uppercase tracking-wide text-white group-hover:text-[#E11D48] transition-colors">
+                      <h3 className="font-display text-xl font-bold uppercase tracking-wide text-[#0B101B] group-hover:text-[#E11D48] dark:text-white transition-colors">
                         {work.title}
                       </h3>
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                         <span>{work.artist}</span>
                         <span aria-hidden="true"> · </span>
                         <span>{work.label}</span>
                         {work.views && (
                           <>
                             <span aria-hidden="true"> · </span>
-                            <span className="text-slate-200 font-medium tabular-nums">
+                            <span className="text-slate-900 dark:text-slate-200 font-medium tabular-nums">
                               {work.views}
                             </span>
                           </>
@@ -197,7 +197,7 @@ export function WorksSection({ onSelectWork }: WorksSectionProps) {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="border border-white/20 px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:border-[#E11D48] hover:bg-[#E11D48] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+              className="neon-hover rounded-xl border border-slate-300 bg-white px-7 py-3 text-xs font-semibold uppercase tracking-wider text-[#0B101B] hover:bg-slate-50 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-[#141A28] whitespace-nowrap focus-visible:outline-none"
             >
               {showAll
                 ? 'Show Curated Selection'
@@ -209,7 +209,7 @@ export function WorksSection({ onSelectWork }: WorksSectionProps) {
             href="https://www.youtube.com/@samsulhudabd"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-white/15 px-7 py-3 text-xs font-semibold uppercase tracking-wider text-slate-300 transition-colors hover:border-white/40 hover:text-white whitespace-nowrap"
+            className="neon-hover inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-7 py-3 text-xs font-semibold uppercase tracking-wider text-slate-700 hover:bg-slate-50 hover:text-[#0B101B] dark:border-white/15 dark:bg-transparent dark:text-slate-300 dark:hover:bg-[#141A28] dark:hover:text-white whitespace-nowrap focus-visible:outline-none"
           >
             View All 50+ Works on YouTube
             <ExternalLink className="h-3.5 w-3.5" />

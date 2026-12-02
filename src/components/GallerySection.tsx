@@ -35,7 +35,7 @@ export function GallerySection({ onOpenGallery }: GallerySectionProps) {
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E11D48]">
               On Set &amp; Media Archive
             </p>
-            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white">
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-[#0B101B] dark:text-white">
               Behind the Scenes
             </h2>
           </div>
@@ -53,10 +53,10 @@ export function GallerySection({ onOpenGallery }: GallerySectionProps) {
                     setActiveTab(tab.id);
                     setShowAll(false);
                   }}
-                  className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] ${
+                  className={`neon-hover rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider whitespace-nowrap shrink-0 focus-visible:outline-none ${
                     active
-                      ? 'bg-white text-[#0B101B]'
-                      : 'border border-white/15 text-slate-300 hover:border-white/40 hover:text-white'
+                      ? 'bg-[#0B101B] text-white dark:bg-white dark:text-[#0B101B]'
+                      : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:text-[#0B101B] dark:border-white/15 dark:bg-transparent dark:text-slate-300 dark:hover:bg-[#141A28] dark:hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -87,7 +87,7 @@ export function GallerySection({ onOpenGallery }: GallerySectionProps) {
                   ease: CINEMATIC_EASE,
                 }}
                 onClick={() => onOpenGallery(items, idx)}
-                className="group relative aspect-[16/11] w-full overflow-hidden border border-white/10 bg-[#131B2E] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+                className="group relative aspect-[16/11] w-full overflow-hidden border border-slate-200 bg-slate-100 text-left dark:border-white/10 dark:bg-[#131B2E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
               >
                 <img
                   src={item.src}
@@ -118,7 +118,7 @@ export function GallerySection({ onOpenGallery }: GallerySectionProps) {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="border border-white/20 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-200 transition-colors hover:border-[#E11D48] hover:bg-[#E11D48] hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48]"
+              className="neon-hover rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-800 hover:bg-slate-50 hover:text-[#0B101B] dark:border-white/20 dark:bg-transparent dark:text-slate-200 dark:hover:bg-[#141A28] dark:hover:text-white whitespace-nowrap focus-visible:outline-none"
             >
               {showAll ? 'Show Fewer Stills' : `View All ${items.length} Photographs`}
             </button>
