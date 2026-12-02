@@ -77,9 +77,14 @@ export default function App() {
             <div className="mt-4 flex items-center justify-center border-t border-slate-200/80 pt-4 dark:border-white/10">
               <p className="inline-flex items-center gap-1.5 tracking-wide text-slate-500 dark:text-slate-400">
                 <span>Website Developed by</span>
-                <span className="font-semibold text-[#0B101B] dark:text-white">
+                <a
+                  href="https://www.facebook.com/leadnestitbd/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0B101B] underline-offset-4 transition-colors hover:text-[#E11D48] hover:underline dark:text-white dark:hover:text-[#FB7185]"
+                >
                   Leadnest <span className="text-[#E11D48]">IT</span>
-                </span>
+                </a>
               </p>
             </div>
           </div>
